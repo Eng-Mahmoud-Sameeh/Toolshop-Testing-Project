@@ -54,16 +54,16 @@ Java 21, Selenium WebDriver 4, TestNG, Maven, Page Object Model, RestAssured, Al
 
 Why UI tests need a self-hosted runner: the demo site uses a Cloudflare bot check. GitHub's servers get *"Just a moment... Performing security verification"* instead of the shop. Bypassing a site's bot protection is not acceptable, so the UI suite runs on a trusted machine and the GitHub-hosted workflows cover everything else.
 
-## Quick start (Windows)
+## How to run
 
-| What | Command |
-|---|---|
-| API tests | `03_API_Testing\run-api-tests.bat` |
-| UI smoke tests | `04_Automation_Selenium\run-smoke.bat` |
-| UI regression | `04_Automation_Selenium\run-regression.bat` |
-| SQL checks | `06_Database_Checks\run-db-checks.bat` |
+| What | Where | Command |
+|---|---|---|
+| API tests | `03_API_Testing` | `npm install` then `npm run test:api` |
+| UI smoke tests | `04_Automation_Selenium` | `mvn test -Dsuite=testng-smoke.xml` |
+| UI regression | `04_Automation_Selenium` | `mvn test` |
+| SQL checks | `06_Database_Checks` | `python scripts/load_api_data.py` then `python scripts/run_checks.py` |
 
-Requirements: Java 21+, Maven 3.9+, Node.js 18+ (Newman), Python 3, Chrome.
+Requirements: Java 21+, Maven 3.9+, Node.js 18+, Python 3, Chrome. More details in each folder's README.
 
 ## Test approach
 
