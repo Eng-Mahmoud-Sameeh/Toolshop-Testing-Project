@@ -1,0 +1,43 @@
+# Compile check for the selenium project (UI tests can't run on github runners, see ui-tests.yml)
+name: Build
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - '04_Automation_Selenium/**'
+      - '.github/workflows/build.yml'
+      - '.github/actions/**'
+  pull_request:
+    paths:
+      - '04_Automation_Selenium/**'
+      - '.github/workflows/build.yml'
+      - '.github/actions/**'
+  workflow_dispatch:
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  compile:
+    name: Compile framework and tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: 04_Automation_Selenium
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Java and Maven
+        uses: ./.github/actions/setup-java-maven
+
+      - name: Compile (main + test sources)
+        run: mvn -B -ntp test-compile
+
+      - name: Check that both TestNG suites exist
+        run: |
+          test -f src/test/resources/testng.xml
+          test -f src/test/resources/testng-smoke.xml

@@ -1,0 +1,14 @@
+# shared java setup so the version is only in one place
+name: Set up Java and Maven
+description: Install Temurin JDK 21 with a Maven dependency cache
+
+runs:
+  using: composite
+  steps:
+    - name: Install Java 21 (Temurin)
+      uses: actions/setup-java@v5
+      with:
+        distribution: temurin
+        java-version: 21
+        cache: maven
+

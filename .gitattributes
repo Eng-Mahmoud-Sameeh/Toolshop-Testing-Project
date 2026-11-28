@@ -1,0 +1,11 @@
+# Store text files with LF line endings in Git; Windows tools convert on checkout.
+* text=auto eol=lf
+
+# Windows scripts keep CRLF
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binary files: never touch
+*.xlsx binary
+*.png  binary
+*.jpg  binary

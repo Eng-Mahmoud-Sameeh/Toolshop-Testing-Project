@@ -22,9 +22,14 @@ buildNumber.properties
 .vscode/
 allure-results/
 allure-report/
-reports/
+03_API_Testing/reports/
 newman/
 ~$*.xlsx
 
 # Personal study notes (kept on this PC only)
 docs/
+
+# sql project: generated database and run results
+06_Database_Checks/toolshop.db
+06_Database_Checks/results/
+__pycache__/

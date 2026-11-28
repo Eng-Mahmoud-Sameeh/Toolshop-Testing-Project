@@ -1,0 +1,73 @@
+# Selenium suite. Needs a self-hosted runner because cloudflare blocks github's machines
+# ("Just a moment..." page). Runner setup is in 04_Automation_Selenium/README.md
+name: UI Tests
+
+on:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: TestNG suite
+        type: choice
+        options:
+          - testng-smoke.xml
+          - testng.xml
+        default: testng-smoke.xml
+      browser:
+        description: Browser
+        type: choice
+        options:
+          - chrome
+          - edge
+          - firefox
+        default: chrome
+      headless:
+        description: Run without a visible browser window
+        type: boolean
+        default: true
+
+concurrency:
+  group: ui-tests
+  cancel-in-progress: false
+
+jobs:
+  selenium:
+    name: ${{ inputs.suite }} on ${{ inputs.browser }}
+    runs-on: [ self-hosted, toolshop-ui ]
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: 04_Automation_Selenium
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v5
+
+      - name: Set up Java and Maven
+        uses: ./.github/actions/setup-java-maven
+
+      # quotes needed for powershell on the windows runner
+      - name: Run the UI suite
+        run: >
+          mvn -B -ntp test
+          "-Dsuite=${{ inputs.suite }}"
+          "-Dbrowser=${{ inputs.browser }}"
+          "-Dheadless=${{ inputs.headless }}"
+
+      - name: Build the Allure report
+        if: always()
+        run: mvn -B -ntp allure:report
+
+      - name: Upload the Allure report
+        if: always()
+        uses: actions/upload-artifact@v5
+        with:
+          name: allure-report-${{ inputs.browser }}
+          path: 04_Automation_Selenium/target/site/allure-maven-plugin/
+          retention-days: 14
+
+      - name: Upload screenshots of failed tests
+        if: failure()
+        uses: actions/upload-artifact@v5
+        with:
+          name: failure-screenshots-${{ inputs.browser }}
+          path: 04_Automation_Selenium/target/screenshots/
+          retention-days: 14

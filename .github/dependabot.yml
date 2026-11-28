@@ -1,0 +1,15 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /04_Automation_Selenium
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    groups:
+      test-libraries:
+        patterns: [ "*" ]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

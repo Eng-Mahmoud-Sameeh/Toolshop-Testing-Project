@@ -1,114 +1,92 @@
 # Toolshop QA Testing Project
 
-End-to-end QA project for **[Practice Software Testing – Toolshop](https://practicesoftwaretesting.com)**, a demo online shop for tools.
-It covers the full testing life cycle: exploration, test planning, manual testing, bug reporting, API testing, UI automation and CI/CD.
+End-to-end QA project for [Practice Software Testing - Toolshop](https://practicesoftwaretesting.com), a demo online shop for tools.
+It covers the full test life cycle: requirements analysis, test planning, manual testing, bug reporting, API testing, UI automation, SQL data checks, CI/CD and test reporting.
 
-**Author:** Mahmoud Sameeh · ISTQB CTFL v4.0
+Author: Mahmoud Sameeh, ISTQB CTFL v4.0
 
 ---
 
 ## Results at a glance
 
-| Area | What was done | Numbers |
+| Area | Folder | Numbers |
 |---|---|---|
-| Exploration | Feature list for 3 roles (guest, customer, admin) | ~40 features |
-| Planning | Risk-based test plan: scope, out of scope, risks, exit criteria | 8 features in scope |
-| Manual testing | Test cases designed with EP, BVA, decision tables, state transition, error guessing | **55 test cases**, 26 executed, 26 passed |
-| Bug reporting | Bugs on the main site and on the planted-bugs site | **12 bugs** (1 High, 8 Medium, 3 Low) |
-| API testing | Postman collection with environments, variables, token handling | **23 requests, 77 assertions** |
-| UI automation | Java + Selenium + TestNG, Page Object Model | **32 test methods → 43 test runs**, 9 page objects · **43/43 passed** (local run, 27 Nov 2026) |
-| CI/CD | GitHub Actions on every push: API tests + UI framework build | 2 parallel jobs, HTML report as artifact |
+| Requirements | [01_Requirements](01_Requirements) | ~40 features explored, 10 requirements traced end to end |
+| Manual testing | [02_Manual_Testing](02_Manual_Testing) | 55 test cases, 26 executed, 26 passed, 14 bugs (1 High, 8 Medium, 5 Low) |
+| API testing | [03_API_Testing](03_API_Testing) | 23 requests, 77 assertions, Postman + Newman, 77/77 passed |
+| UI automation | [04_Automation_Selenium](04_Automation_Selenium) | 32 test methods -> 43 runs, 9 page objects, 43/43 passed |
+| Smoke / Regression / UAT | [05_Smoke_Regression_UAT](05_Smoke_Regression_UAT) | 10 smoke tests, regression suite, 8 UAT scenarios |
+| Database checks | [06_Database_Checks](06_Database_Checks) | 12 SQL checks, 10 passed, 2 known bugs |
+| Test data and tools | [07_Test_Data_and_Tools](07_Test_Data_and_Tools) | Fake accounts, addresses, boundary values, environments |
+| Reports | [08_Reports](08_Reports) | Test Summary Report (Word + PDF), Execution dashboard |
+
+## Project structure
+
+```
+01_Requirements/            Feature list, test plan, traceability matrix
+02_Manual_Testing/          Test cases and bug reports (Excel)
+03_API_Testing/             Postman collection + environments, API test cases
+04_Automation_Selenium/     Java + Selenium + TestNG framework (Maven project)
+05_Smoke_Regression_UAT/    Suite definitions and UAT scenarios
+06_Database_Checks/         SQLite schema, SQL checks, Python runner
+07_Test_Data_and_Tools/     Test data and environment details
+08_Reports/                 Final test summary and execution reports
+.github/
+    workflows/              api-tests, db-checks, build, ui-tests
+    actions/                shared Java + Maven setup
+    scripts/                Newman summary for the run page
+    ISSUE_TEMPLATE/         bug report form
+    dependabot.yml          weekly dependency updates
+```
 
 ## Tech stack
 
-Java 21 · Selenium WebDriver 4 · TestNG · Maven · Page Object Model · RestAssured (test data setup) · Allure Reports · Postman · Newman · Git & GitHub · GitHub Actions
+Java 21, Selenium WebDriver 4, TestNG, Maven, Page Object Model, RestAssured, Allure, Postman, Newman, SQL (SQLite), Python, Git, GitHub Actions, Excel
 
-## What is in this repository
+## CI/CD
 
-```
-├── feature-list.md                      # Phase 1: what the app can do, with questions and odd things
-├── test-plan.md                         # Phase 1: scope, approach, risks, exit criteria
-├── toolshop-test-cases-and-bugs.xlsx    # Phase 2: 55 test cases, 11 bug reports, automatic summary
-├── postman/                             # Phase 3: API collection + environments (main site and with-bugs site)
-├── pom.xml                              # Phase 4: Maven build (dependencies, test runner, Allure)
-├── src/test/java/com/toolshop/
-│   ├── config/      ConfigReader        # reads config.properties, can be overridden with -D or env vars
-│   ├── driver/      DriverFactory       # creates Chrome/Firefox/Edge, headless option, one browser per thread
-│   ├── base/        BaseTest            # opens a fresh browser before each test, closes it after
-│   ├── pages/       9 page objects      # locators + actions for each page (Page Object Model)
-│   ├── api/         ApiClient           # creates fresh test users through the API
-│   ├── data/        test data factory, CSV reader
-│   ├── listeners/   screenshot on failure, retry of flaky tests
-│   └── tests/       8 test classes
-├── src/test/resources/
-│   ├── config.properties                # base URL, browser, headless, timeouts
-│   ├── testng.xml / testng-smoke.xml    # full regression suite / smoke suite
-│   └── testdata/*.csv                   # data for data-driven tests
-└── .github/workflows/tests.yml          # Phase 6: CI pipeline
-```
+| Workflow | Runs on | When | What it does |
+|---|---|---|---|
+| API Tests | GitHub-hosted | Change in `03_API_Testing`, nightly, on demand | Runs the Postman collection, HTML + JUnit report, summary on the run page |
+| DB Checks | GitHub-hosted | Change in `06_Database_Checks`, nightly, on demand | Loads the live catalogue into SQLite, runs the SQL checks |
+| Build | GitHub-hosted | Change in `04_Automation_Selenium` | Compiles the Selenium framework and all tests |
+| UI Tests | Self-hosted | On demand (suite + browser) | Runs the Selenium suite, Allure report, screenshots of failures |
 
-## How to run
+Why UI tests need a self-hosted runner: the demo site uses a Cloudflare bot check. GitHub's servers get *"Just a moment... Performing security verification"* instead of the shop. Bypassing a site's bot protection is not acceptable, so the UI suite runs on a trusted machine and the GitHub-hosted workflows cover everything else.
 
-**Requirements:** Java 21+ and Maven 3.9+ (UI tests), Node.js 18+ (API tests), Google Chrome.
+## Quick start (Windows)
 
-### UI tests (Selenium)
-```bash
-mvn test                                   # full regression suite, Chrome with a visible window
-mvn test -Dheadless=true                   # without a window (as in CI)
-mvn test -Dsuite=testng-smoke.xml          # smoke suite only (~11 tests)
-mvn test -Dbrowser=firefox                 # another browser
-mvn allure:serve                           # open the Allure report after a run
-```
+| What | Command |
+|---|---|
+| API tests | `03_API_Testing\run-api-tests.bat` |
+| UI smoke tests | `04_Automation_Selenium\run-smoke.bat` |
+| UI regression | `04_Automation_Selenium\run-regression.bat` |
+| SQL checks | `06_Database_Checks\run-db-checks.bat` |
 
-### API tests (Postman / Newman)
-```bash
-npm install -g newman newman-reporter-htmlextra
-newman run postman/Toolshop-API.postman_collection.json -e postman/toolshop.postman_environment.json -r cli,htmlextra
-```
-To see the planted bugs, run the same collection against the buggy API:
-`-e postman/toolshop-with-bugs.postman_environment.json`
+Requirements: Java 21+, Maven 3.9+, Node.js 18+ (Newman), Python 3, Chrome.
 
-## Test approach (short)
+## Test approach
 
-* **Risk-based:** features are prioritised by *how often they are used × how much damage a failure causes*. Checkout, cart and login are P1.
-* **Manual first, then automate:** the manual test cases became the list of what to automate (37 of 55 marked "Automate = Yes").
-* **Independent tests:** every UI test opens its own browser and creates its **own fresh user through the API**, so tests never depend on shared demo accounts (which other people lock or change) or on each other.
-* **No hard-coded IDs:** product IDs change whenever the public demo site is reset, so tests find products **by name**.
-* **Explicit waits only:** no implicit waits and no `Thread.sleep` for synchronisation (one documented exception when checking that something does *not* appear).
-* **Retry once:** the public site is sometimes slow or briefly down; a test is re-run once before it counts as failed.
-
-Full details: [test-plan.md](test-plan.md)
+* Risk-based: priority = how often a feature is used x how much damage a failure causes. Checkout, cart and login are P1.
+* Manual first, then automate: 37 of 55 manual cases were marked for automation and became the automated suite.
+* Independent tests: each UI test creates its own user through the API.
+* No hard-coded IDs: products are found by name, because the demo site resets.
+* Test pyramid: most checks at API and data level (fast, stable), fewer through the UI.
 
 ## Bugs found (highlights)
 
 | ID | Severity | Summary |
 |---|---|---|
 | BUG-007 | High | Cart line total shows `$00.00` for a $14.15 product (with-bugs site) |
-| BUG-002 | Medium | Credit Card with empty fields shows only "Unknown error" (main site) |
-| BUG-003 | Medium | "Price (Low – High)" sorts from high to low (with-bugs site) |
-| BUG-005 | Medium | Quantity "+" button does nothing (with-bugs site) |
-| BUG-006 | Medium | "Add to cart" shows an error message although the item is added (with-bugs site) |
-| BUG-012 | Medium | API rejects real cities (Amsterdam, Rotterdam) as "not belonging to the country" (main site, found by the CI pipeline) |
-| BUG-001 | Low | Password error says "minimal 6 characters" but the rule list says 8 (main site) |
+| BUG-002 | Medium | Credit card payment shows only "Unknown error" (main site) |
+| BUG-012 | Medium | API rejects real cities such as Amsterdam (main site, found by CI) |
+| BUG-003 | Medium | "Price (Low - High)" sorts from high to low (with-bugs site) |
+| BUG-013 | Low | Category slug contains a space (found by SQL check DB-06) |
+| BUG-014 | Low | Sub-category "Grinder" shown in filters but empty (SQL check DB-11) |
 
-All 12 bug reports, with steps, expected and actual results: `toolshop-test-cases-and-bugs.xlsx` → *Bug Reports*.
-
-## CI/CD
-
-`.github/workflows/tests.yml` runs on every push to `main`, on every pull request and on demand:
-
-1. **API tests:** installs Newman, runs the whole Postman collection against the live API, uploads an HTML report.
-2. **UI framework build:** installs Java 21 and compiles the Selenium framework and all UI tests.
-
-**Why the UI suite runs locally and not in CI:** the demo site is protected by Cloudflare. When the suite ran on GitHub's servers,
-every page showed *"Just a moment… Performing security verification"* instead of the shop (the framework printed this in the CI log).
-Bypassing a site's bot protection is not acceptable, so the UI suite runs on a local machine (`mvn test`, 43/43 passed) and CI covers what it can.
-With a self-hosted runner (a company machine that the site trusts), the same `mvn test -Dheadless=true` step would run the UI suite in CI unchanged.
-
-Reports are under **Actions → latest run → Artifacts**.
+All 14 reports: [02_Manual_Testing/Bug_Report.xlsx](02_Manual_Testing).
 
 ## Known limitations
 
-* The application is a **shared public demo**. Other users change data, and the site is sometimes reset or briefly unavailable. Some failures can be caused by the environment, not by the product (see *Risks* in the test plan).
-* The UI suite cannot run on GitHub-hosted CI machines because of Cloudflare bot protection (see CI/CD above).
-* Performance, security, "Sign in with Google", mobile browsers and languages other than English are **out of scope** (reasons in the test plan).
+* The application is a shared public demo: data changes, and the site is sometimes reset or briefly down.
+* Performance, security, social login, mobile browsers and other languages are out of scope (reasons in the test plan).

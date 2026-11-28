@@ -1,0 +1,62 @@
+name: Bug report
+description: Report a defect found in the Toolshop application
+title: "[BUG] "
+labels: [ bug ]
+body:
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Site, version and browser
+      placeholder: practicesoftwaretesting.com v2.5, Chrome 158, Windows 11
+    validations:
+      required: true
+  - type: textarea
+    id: preconditions
+    attributes:
+      label: Preconditions
+      placeholder: User is logged out. Cart is empty.
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open ...
+        2. Click ...
+        3. ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected result
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual result
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: Severity
+      options: [ Critical, High, Medium, Low ]
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options: [ P1, P2, P3 ]
+  - type: input
+    id: related
+    attributes:
+      label: Related test case
+      placeholder: TC-CHK-001
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Evidence
+      description: Screenshots, logs, API responses
