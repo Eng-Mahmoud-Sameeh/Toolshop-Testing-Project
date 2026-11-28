@@ -26,13 +26,17 @@ testng.xml / testng-smoke.xml  regression suite / smoke suite
 testdata/*.csv                 data for data-driven tests
 ```
 
-## Run (Windows)
+## Run
 
-```bat
-run-smoke.bat                 :: 10 smoke tests
-run-regression.bat            :: all 43 runs
-mvn test -Dbrowser=firefox    :: another browser
-mvn allure:serve              :: open the Allure report
+Needs Java 21+, Maven 3.9+ and Chrome. From this folder:
+
+```
+mvn test -Dsuite=testng-smoke.xml     # smoke suite (10 tests)
+mvn test                              # full regression (43 runs)
+mvn test -Dbrowser=firefox            # other browser: chrome, edge, firefox
+mvn test -Dheadless=true              # no browser window
+mvn test -Dtest=CartTests             # one test class
+mvn allure:serve                      # open the Allure report after a run
 ```
 
 ## Design decisions
