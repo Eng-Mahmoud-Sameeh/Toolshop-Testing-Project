@@ -21,22 +21,22 @@ public class TestListener implements ITestListener {
 
     @Override
     public void onTestStart(ITestResult result) {
-        System.out.println("▶ START  " + name(result));
+        System.out.println("START  " + name(result));
     }
 
     @Override
     public void onTestSuccess(ITestResult result) {
-        System.out.println("✔ PASS   " + name(result));
+        System.out.println("PASS   " + name(result));
     }
 
     @Override
     public void onTestSkipped(ITestResult result) {
-        System.out.println("↷ SKIP   " + name(result));
+        System.out.println("SKIP   " + name(result));
     }
 
     @Override
     public void onTestFailure(ITestResult result) {
-        System.out.println("✘ FAIL   " + name(result) + " -> " + result.getThrowable());
+        System.out.println("FAIL   " + name(result) + " -> " + result.getThrowable());
         if (!DriverFactory.hasDriver()) {
             return;
         }

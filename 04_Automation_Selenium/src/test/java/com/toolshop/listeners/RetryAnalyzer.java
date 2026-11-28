@@ -18,7 +18,7 @@ public class RetryAnalyzer implements IRetryAnalyzer {
         int max = ConfigReader.getInt("retryCount");
         if (attempts < max) {
             attempts++;
-            System.out.println("↻ RETRY  " + result.getMethod().getMethodName() + " (attempt " + (attempts + 1) + ")");
+            System.out.println("RETRY  " + result.getMethod().getMethodName() + " (attempt " + (attempts + 1) + ")");
             return true;
         }
         return false;
