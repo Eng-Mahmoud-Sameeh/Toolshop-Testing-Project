@@ -29,11 +29,15 @@ API (/brands, /categories, /products)  ->  scripts/load_api_data.py  ->  toolsho
 
 `LEFT JOIN ... IS NULL` (orphan records), `GROUP BY ... HAVING COUNT(*) > 1` (duplicates), `NOT IN`, `NOT EXISTS`, `GLOB` pattern (format), `CASE`, `AVG / MIN / MAX`, self-join on `categories` (parent / child).
 
-## Run (Windows, Python 3)
+## Run
 
-```bat
-run-db-checks.bat             :: live API
-run-db-checks.bat offline     :: saved snapshot
+Needs Python 3 (no extra packages). From this folder:
+
+```
+python scripts/load_api_data.py                                         # load live data from the API
+python scripts/load_api_data.py --from-json data/api_export_2026-11-28.json   # or use the saved snapshot
+python scripts/run_checks.py                                            # run DB-01 ... DB-12
+python scripts/run_report.py                                            # reporting queries
 ```
 The script exits with code 1 only for new failures; checks linked to a known bug are reported as KNOWN.
 In CI the workflow DB Checks runs every night.
