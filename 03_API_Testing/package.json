@@ -1,0 +1,15 @@
+{
+  "name": "toolshop-api-tests",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Postman collection for the Toolshop API, run with newman",
+  "scripts": {
+    "test:api": "newman run postman/Toolshop-API.postman_collection.json -e postman/toolshop.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/api-report.html",
+    "test:api:bugs": "newman run postman/Toolshop-API.postman_collection.json -e postman/toolshop-with-bugs.postman_environment.json -r cli,htmlextra --reporter-htmlextra-export reports/api-report-with-bugs.html",
+    "test:api:ci": "newman run postman/Toolshop-API.postman_collection.json -e postman/${ENVIRONMENT:-toolshop}.postman_environment.json -r cli,htmlextra,junit,json --reporter-htmlextra-export reports/api-report.html --reporter-junit-export reports/api-junit.xml --reporter-json-export reports/api-results.json"
+  },
+  "devDependencies": {
+    "newman": "^6.2.3",
+    "newman-reporter-htmlextra": "^1.23.1"
+  }
+}

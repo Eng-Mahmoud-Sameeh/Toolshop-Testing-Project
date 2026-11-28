@@ -8,7 +8,7 @@ REST API under test: `https://api.practicesoftwaretesting.com` (Swagger: `/docs`
 | postman/toolshop.postman_environment.json | Main API |
 | postman/toolshop-with-bugs.postman_environment.json | API with planted bugs |
 | API_Test_Cases.xlsx | Every request: method, endpoint, auth, expected status, checks, last result |
-| run-api-tests.bat | Runs the collection on Windows and writes an HTML report |
+| package.json | newman as a pinned dev dependency + npm scripts to run the collection |
 
 ## What the collection shows
 
@@ -19,9 +19,12 @@ REST API under test: `https://api.practicesoftwaretesting.com` (Swagger: `/docs`
 
 ## Run
 
-```bat
-npm install -g newman newman-reporter-htmlextra
-run-api-tests.bat                       :: main API
-run-api-tests.bat toolshop-with-bugs    :: API with planted bugs
+Needs Node.js 18+.
+
 ```
-The report opens from `reports\api-report.html`. In CI the workflow API Tests runs the collection on every change and every night.
+cd 03_API_Testing
+npm install
+npm run test:api          # main API
+npm run test:api:bugs     # API with planted bugs
+```
+The HTML report is written to `reports/`. In CI the workflow API Tests runs the collection on every change and every night.

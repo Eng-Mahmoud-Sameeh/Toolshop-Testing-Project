@@ -42,28 +42,27 @@ jobs:
         uses: actions/setup-node@v5
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: 03_API_Testing/package-lock.json
 
-      - name: Install Newman and the HTML reporter
-        run: npm install -g newman newman-reporter-htmlextra
+      - name: Install newman
+        working-directory: 03_API_Testing
+        run: npm ci
 
       - name: Run the Postman collection
+        working-directory: 03_API_Testing
         run: |
           mkdir -p reports
-          newman run 03_API_Testing/postman/Toolshop-API.postman_collection.json \
-            -e "03_API_Testing/postman/${ENVIRONMENT}.postman_environment.json" \
-            -r cli,htmlextra,junit,json \
-            --reporter-htmlextra-export reports/api-report.html \
-            --reporter-junit-export reports/api-junit.xml \
-            --reporter-json-export reports/api-results.json
+          npm run test:api:ci
 
       - name: Write a summary on the run page
         if: always()
-        run: node .github/scripts/newman-summary.js reports/api-results.json >> "$GITHUB_STEP_SUMMARY"
+        run: node .github/scripts/newman-summary.js 03_API_Testing/reports/api-results.json >> "$GITHUB_STEP_SUMMARY"
 
       - name: Upload the API report
         if: always()
         uses: actions/upload-artifact@v5
         with:
           name: api-report-${{ env.ENVIRONMENT }}
-          path: reports/
+          path: 03_API_Testing/reports/
           retention-days: 14
