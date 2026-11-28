@@ -1,6 +1,6 @@
-# Test Plan – Toolshop (Practice Software Testing)
+# Test Plan - Toolshop (Practice Software Testing)
 
-**Author:** Mahmoud Sameeh  **Date:** 26 Nov 2026  **Status:** Draft v1
+Author: Mahmoud Sameeh  Date: 26 Nov 2026  Status: Draft v1
 
 ## 1. Introduction
 Toolshop is a demo online shop for tools. Guests can browse and buy, registered customers also have an account area, and admins manage products, orders and users.
@@ -11,7 +11,7 @@ This plan describes what will be tested, how, and when testing is finished.
 - Version with planted bugs (for bug reports): https://with-bugs.practicesoftwaretesting.com
 
 ## 2. Scope (what we will test)
-Features are chosen by risk: how often they are used × how much damage a failure causes.
+Features are chosen by risk: how often they are used x how much damage a failure causes.
 
 | # | Feature | Why |
 |---|---|---|
@@ -35,17 +35,17 @@ Features are chosen by risk: how often they are used × how much damage a failur
 | 5 | Languages other than English, mobile browsers | Multiplies the work; English on desktop Chrome only |
 
 ## 4. Approach (how we will test)
-1. **Manual testing first.** Write test cases for the in-scope features using test design techniques (equivalence partitioning, boundary values, decision tables). Run them on the main site. Report bugs found on the with-bugs site.
-2. **API testing.** Postman collection with environments, variables and token handling; run from the command line with Newman.
-3. **UI automation.** Java + Selenium WebDriver + TestNG + Maven, Page Object Model, Allure reports.
-4. **CI/CD.** GitHub Actions runs the API and UI tests on every push.
+1. Manual testing first. Write test cases for the in-scope features using test design techniques (equivalence partitioning, boundary values, decision tables). Run them on the main site. Report bugs found on the with-bugs site.
+2. API testing. Postman collection with environments, variables and token handling; run from the command line with Newman.
+3. UI automation. Java + Selenium WebDriver + TestNG + Maven, Page Object Model, Allure reports.
+4. CI/CD. GitHub Actions runs the API and UI tests on every push.
 
 The manual test cases become the list of what to automate.
 
 ## 5. Test environment and data
 - Windows 11, Google Chrome (latest), Java 21, Maven
-- Test accounts: own registered account(s) with **fake data only**; published shared accounts only as backup
-- Product IDs change when the site is reset, so tests must **find products by name, never by ID**
+- Test accounts: own registered account(s) with fake data only; published shared accounts only as backup
+- Product IDs change when the site is reset, so tests must find products by name, never by ID
 
 ## 6. Risks
 
@@ -58,7 +58,7 @@ The manual test cases become the list of what to automate.
 | Limited time and experience (one junior tester) | Not everything can be tested | Test by risk: highest-risk features first |
 
 ## 7. What to automate
-Automate tests that are **repeated often, stable, and high risk**:
+Automate tests that are repeated often, stable, and high risk:
 - Login (valid, invalid, empty fields)
 - Search and filter
 - Add to cart and change quantity
@@ -68,18 +68,21 @@ Automate tests that are **repeated often, stable, and high risk**:
 Not automated: one-time exploratory checks and visual layout.
 
 ## 8. Entry and exit criteria
-**Start testing when:** the site and API are reachable, and test accounts work.
+Start testing when: the site and API are reachable, and test accounts work.
 
-**Testing is finished when:**
+Testing is finished when:
 - All planned test cases for in-scope features have been run
-- No open **critical** or **high** bugs in checkout, cart or login
-- Automated suites run green in GitHub Actions
-- A short test summary (results, bugs found, open risks) is written in the README
+- No open critical or high bugs in checkout, cart or login
+- Automated suites run green (API and SQL checks in GitHub Actions, UI suite locally)
+- A test summary report (results, bugs found, open risks) is written
 
 ## 9. Deliverables
-- Feature list (`feature-list.md`)
-- This test plan (`test-plan.md`)
-- Test case sheet and bug report sheet (Excel)
-- Postman collection and Newman report
-- Selenium automation project with Allure report
-- GitHub Actions pipeline
+- Feature list and this test plan, plus a traceability matrix (01_Requirements)
+- Test cases and bug reports in Excel (02_Manual_Testing)
+- Postman collection and Newman report (03_API_Testing)
+- Selenium automation project with Allure report (04_Automation_Selenium)
+- Smoke / regression suites and UAT scenarios (05_Smoke_Regression_UAT)
+- SQL data checks (06_Database_Checks)
+- Test data sheet (07_Test_Data_and_Tools)
+- Test summary report and execution report (08_Reports)
+- GitHub Actions workflows
