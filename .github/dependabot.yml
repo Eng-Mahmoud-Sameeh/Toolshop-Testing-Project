@@ -8,6 +8,12 @@ updates:
     groups:
       test-libraries:
         patterns: [ "*" ]
+        update-types: [ "minor", "patch" ]
+    # major versions can break the api (allure 3 removed Allure.addAttachment),
+    # so those are upgraded by hand
+    ignore:
+      - dependency-name: "*"
+        update-types: [ "version-update:semver-major" ]
 
   - package-ecosystem: github-actions
     directory: /
