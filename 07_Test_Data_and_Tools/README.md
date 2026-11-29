@@ -26,7 +26,7 @@ Test_Data.xlsx: accounts, addresses, boundary values, payment methods and the pr
 | API testing | Postman, Newman, newman-reporter-htmlextra | latest |
 | UI automation | Java (JDK 21+), Maven, Selenium, TestNG | 21, 3.9, 4.27, 7.10 |
 | Reporting | Allure | 2.29 |
-| Database | SQLite, Python 3 (standard library) | 3.x |
-| CI/CD | GitHub Actions (4 workflows), Dependabot | - |
+| Database | SQLite, DB Browser for SQLite | 3.x |
+| CI/CD | GitHub Actions (3 workflows), Dependabot | - |
 | Browsers | Chrome, Edge, Firefox | latest |
 | OS | Windows 11 | - |

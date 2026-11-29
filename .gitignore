@@ -29,8 +29,6 @@ newman/
 # Personal study notes (kept on this PC only)
 docs/
 
-# sql project: generated database and run results
+# sql project: the database file is built locally from setup/*.sql
 06_Database_Checks/toolshop.db
-06_Database_Checks/results/
-__pycache__/
 node_modules/

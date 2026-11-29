@@ -28,11 +28,11 @@ Author: Mahmoud Sameeh, ISTQB CTFL v4.0
 03_API_Testing/             Postman collection + environments, API test cases
 04_Automation_Selenium/     Java + Selenium + TestNG framework (Maven project)
 05_Smoke_Regression_UAT/    Suite definitions and UAT scenarios
-06_Database_Checks/         SQLite schema, SQL checks, Python runner
+06_Database_Checks/         SQLite tables and data, 12 SQL checks
 07_Test_Data_and_Tools/     Test data and environment details
 08_Reports/                 Final test summary and execution reports
 .github/
-    workflows/              api-tests, db-checks, build, ui-tests
+    workflows/              api-tests, build, ui-tests
     actions/                shared Java + Maven setup
     scripts/                Newman summary for the run page
     ISSUE_TEMPLATE/         bug report form
@@ -41,14 +41,13 @@ Author: Mahmoud Sameeh, ISTQB CTFL v4.0
 
 ## Tech stack
 
-Java 21, Selenium WebDriver 4, TestNG, Maven, Page Object Model, RestAssured, Allure, Postman, Newman, SQL (SQLite), Python, Git, GitHub Actions, Excel
+Java 21, Selenium WebDriver 4, TestNG, Maven, Page Object Model, RestAssured, Allure, Postman, Newman, SQL (SQLite), Git, GitHub Actions, Excel
 
 ## CI/CD
 
 | Workflow | Runs on | When | What it does |
 |---|---|---|---|
 | API Tests | GitHub-hosted | Change in `03_API_Testing`, nightly, on demand | Runs the Postman collection, HTML + JUnit report, summary on the run page |
-| DB Checks | GitHub-hosted | Change in `06_Database_Checks`, nightly, on demand | Loads the live catalogue into SQLite, runs the SQL checks |
 | Build | GitHub-hosted | Change in `04_Automation_Selenium` | Compiles the Selenium framework and all tests |
 | UI Tests | Self-hosted | On demand (suite + browser) | Runs the Selenium suite, Allure report, screenshots of failures |
 
@@ -61,9 +60,9 @@ Why UI tests need a self-hosted runner: the demo site uses a Cloudflare bot chec
 | API tests | `03_API_Testing` | `npm install` then `npm run test:api` |
 | UI smoke tests | `04_Automation_Selenium` | `mvn test -Dsuite=testng-smoke.xml` |
 | UI regression | `04_Automation_Selenium` | `mvn test` |
-| SQL checks | `06_Database_Checks` | `python scripts/load_api_data.py` then `python scripts/run_checks.py` |
+| SQL checks | `06_Database_Checks` | DB Browser for SQLite: run `setup/01`, `setup/02`, then `checks/00_run_all_checks.sql` |
 
-Requirements: Java 21+, Maven 3.9+, Node.js 18+, Python 3, Chrome. More details in each folder's README.
+Requirements: Java 21+, Maven 3.9+, Node.js 18+, Chrome, DB Browser for SQLite. More details in each folder's README.
 
 ## Test approach
 
