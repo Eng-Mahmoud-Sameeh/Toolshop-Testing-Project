@@ -1,5 +1,5 @@
 -- Toolshop catalogue tables (SQLite).
--- Filled by scripts/load_api_data.py from the public REST API.
+-- Step 1 of 2: run this file, then 02_insert_data.sql.
 
 DROP TABLE IF EXISTS products;
 DROP TABLE IF EXISTS categories;

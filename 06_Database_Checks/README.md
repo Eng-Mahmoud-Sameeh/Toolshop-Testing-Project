@@ -1,20 +1,35 @@
 # 06 - Database Checks (SQL)
 
 Data-quality testing of the product catalogue with SQL.
-The demo site does not give database access, so the catalogue is loaded from the public API into a local SQLite database, then checked with SQL queries.
-
-```
-API (/brands, /categories, /products)  ->  scripts/load_api_data.py  ->  toolshop.db  ->  checks/*.sql  ->  results/
-```
+The demo site does not give database access, so its catalogue (taken from the public API on 28 Nov 2026) is saved as SQL
+and loaded into a local SQLite database. On a real project the same queries would run against the test database.
 
 | Folder / file | Contents |
 |---|---|
-| schema/01_create_tables.sql | Tables `brands`, `categories`, `products` |
+| setup/01_create_tables.sql | Tables brands, categories, products |
+| setup/02_insert_data.sql | The catalogue data: 2 brands, 19 categories, 53 products |
 | checks/DB-01 ... DB-12 | One SQL check per file. A check passes when it returns 0 rows; each returned row is a defect |
+| checks/00_run_all_checks.sql | Runs all 12 checks in one go and shows PASS / KNOWN / FAIL per check |
 | reports/ | Reporting queries: products per category, price statistics per brand |
-| scripts/ | Python (standard library only): load data, run checks, run reports |
-| data/api_export_2026-11-28.json | Snapshot used for the documented run (works offline) |
 | SQL_Test_Cases.xlsx | Every check with its query, expected and actual result |
+
+## How to run
+
+Tool: [DB Browser for SQLite](https://sqlitebrowser.org) (free).
+
+1. New Database -> save it as `toolshop.db` in this folder (it is ignored by git).
+2. Execute SQL tab -> open `setup/01_create_tables.sql` -> Execute all (F5).
+3. Open `setup/02_insert_data.sql` -> Execute all -> Write Changes (Ctrl+S).
+4. Open `checks/00_run_all_checks.sql` -> Execute all: one row per check with its status.
+5. For a check that is not PASS, open its own file (e.g. `checks/DB-06_category_slug_format.sql`) to see the bad rows.
+
+With the sqlite3 command line tool instead:
+
+```
+sqlite3 toolshop.db < setup/01_create_tables.sql
+sqlite3 toolshop.db < setup/02_insert_data.sql
+sqlite3 -header -column toolshop.db < checks/00_run_all_checks.sql
+```
 
 ## Results (28 Nov 2026)
 
@@ -27,17 +42,5 @@ API (/brands, /categories, /products)  ->  scripts/load_api_data.py  ->  toolsho
 
 ## SQL used
 
-`LEFT JOIN ... IS NULL` (orphan records), `GROUP BY ... HAVING COUNT(*) > 1` (duplicates), `NOT IN`, `NOT EXISTS`, `GLOB` pattern (format), `CASE`, `AVG / MIN / MAX`, self-join on `categories` (parent / child).
-
-## Run
-
-Needs Python 3 (no extra packages). From this folder:
-
-```
-python scripts/load_api_data.py                                         # load live data from the API
-python scripts/load_api_data.py --from-json data/api_export_2026-11-28.json   # or use the saved snapshot
-python scripts/run_checks.py                                            # run DB-01 ... DB-12
-python scripts/run_report.py                                            # reporting queries
-```
-The script exits with code 1 only for new failures; checks linked to a known bug are reported as KNOWN.
-In CI the workflow DB Checks runs every night.
+`LEFT JOIN ... IS NULL` (orphan records), `GROUP BY ... HAVING COUNT(*) > 1` (duplicates), `NOT IN`,
+`GLOB` pattern (format), `CASE`, `AVG / MIN / MAX`, self-join on `categories` (parent / child), `UNION ALL` and sub-queries (summary).
