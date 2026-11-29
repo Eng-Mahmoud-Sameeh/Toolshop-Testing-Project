@@ -36,7 +36,6 @@ Author: Mahmoud Sameeh, ISTQB CTFL v4.0
     actions/                shared Java + Maven setup
     scripts/                Newman summary for the run page
     ISSUE_TEMPLATE/         bug report form
-    dependabot.yml          weekly dependency updates
 ```
 
 ## Tech stack

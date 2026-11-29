@@ -27,6 +27,6 @@ Test_Data.xlsx: accounts, addresses, boundary values, payment methods and the pr
 | UI automation | Java (JDK 21+), Maven, Selenium, TestNG | 21, 3.9, 4.27, 7.10 |
 | Reporting | Allure | 2.29 |
 | Database | SQLite, DB Browser for SQLite | 3.x |
-| CI/CD | GitHub Actions (3 workflows), Dependabot | - |
+| CI/CD | GitHub Actions (3 workflows) | - |
 | Browsers | Chrome, Edge, Firefox | latest |
 | OS | Windows 11 | - |
